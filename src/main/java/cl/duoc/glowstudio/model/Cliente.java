@@ -13,7 +13,7 @@ public class Cliente {
 
     public Cliente(String rut, String nombre, String telefono) {
         this.rut = Validador.formato("RUT", rut, PATRON_RUT, "12345678-9").toUpperCase();
-        set.Nombre(nombre);
+        setNombre(nombre);
         setTelefono(telefono);
     }
 

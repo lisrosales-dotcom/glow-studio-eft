@@ -21,9 +21,14 @@ public enum EstadoServicio {
         }
 
         public EstadoServicio siguiente() {
-            EstadoServicio[] todos = values();
-            int pos = ordinal() + 1;
-            return pos < todos.length ? todos [pos] : null;
+            switch (this) {
+                case AGENDADO:
+                    return EN_ATENCION;
+                case EN_ATENCION:
+                    return FINALIZADO;
+                default:
+                    return null;
+            }
         }
 
         public boolean esUltimo() {
