@@ -72,7 +72,7 @@ public abstract class Servicio {
         return bloques;
     }
     public void setBloques(int bloques) {
-        this.bloques = Validador.rango("Bloques de 30 mininos", bloques, BLOQUES_MINIMO, BLOQUES_MAXIMO);
+        this.bloques = Validador.rango("Bloques de 30 minutos", bloques, BLOQUES_MINIMO, BLOQUES_MAXIMO);
     }
     public EstadoServicio getEstado() {
         return estado;
@@ -85,6 +85,25 @@ public abstract class Servicio {
     }
     public void setCliente(Cliente cliente) {
         this.cliente = Validador.seleccion("Cliente", cliente);
+    }
+    public String getTipoTexto() {
+        return getTipo().getEtiqueta();
+    }
+
+    public String getDescripcion() {
+        return nombreServicio + " (" + getDuracionTexto() + ")";
+    }
+
+    public String getClienteTexto() {
+        return cliente.getNombre() + " (" + cliente.getRut() + ")";
+    }
+
+    public String getEstadoTexto() {
+        return estado.getEtiqueta();
+    }
+
+    public int getTotal() {
+        return calcularTotal();
     }
     @Override
     public String toString() {
