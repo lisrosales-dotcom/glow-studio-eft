@@ -132,7 +132,6 @@ public class ServicioDAOImpl  implements ServicioDAO {
             return false;
         }
     }
-//---METODO APOYO
 
     private Servicio crearServicio(ResultSet rs, Cliente cliente) throws SQLException {
         String codigo = rs.getString("codigo");
@@ -158,7 +157,6 @@ public class ServicioDAOImpl  implements ServicioDAO {
         }
     }
 
-    /** Inserta la fila en la tabla propia del tipo (usa la misma conexión de la transacción). */
     private void insertarDatosDelTipo(Connection conn, Servicio servicio) throws SQLException {
         if (servicio instanceof ManicuraPedicura) {
             ManicuraPedicura m = (ManicuraPedicura) servicio;
@@ -190,7 +188,6 @@ public class ServicioDAOImpl  implements ServicioDAO {
         }
     }
 
-    /** Actualiza la fila en la tabla propia del tipo. */
     private void actualizarDatosDelTipo(Connection conn, Servicio servicio) throws SQLException {
         if (servicio instanceof ManicuraPedicura) {
             ManicuraPedicura m = (ManicuraPedicura) servicio;
@@ -222,7 +219,6 @@ public class ServicioDAOImpl  implements ServicioDAO {
         }
     }
 
-    /** Deshace la transacción si algo falló a mitad de camino. */
     private void deshacer(Connection conn) {
         if (conn != null) {
             try {
