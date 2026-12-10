@@ -14,7 +14,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.glowstudio.controller.MainController"
-            stylesheets="@../css/styles.css" styleClass="raiz">
+            styleClass="raiz">
 
     <top>
         <VBox styleClass="encabezado">
@@ -23,6 +23,7 @@
         </VBox>
     </top>
 
+    <!-- Buscador + tabla -->
     <center>
         <VBox spacing="12">
             <padding>
@@ -33,14 +34,6 @@
                 <TextField fx:id="txtBuscar" onKeyReleased="#onBuscar" promptText="Buscar por código, nombre o RUT del cliente..."
                            HBox.hgrow="ALWAYS" styleClass="buscador"/>
                 <Label fx:id="lblConteo" styleClass="conteo"/>
-            </HBox>
-
-
-            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="leyenda">
-                <Label text="Estado:"/>
-                <Label text="Agendado" styleClass="chip, chip-agendado"/>
-                <Label text="En atención" styleClass="chip, chip-en-atencion"/>
-                <Label text="Finalizado" styleClass="chip, chip-finalizado"/>
             </HBox>
 
             <TableView fx:id="tablaServicios" VBox.vgrow="ALWAYS">
@@ -62,7 +55,6 @@
             </TableView>
         </VBox>
     </center>
-
     <bottom>
         <HBox spacing="10" alignment="CENTER_LEFT" styleClass="barra-acciones">
             <padding>

@@ -20,7 +20,7 @@ public abstract class Servicio {
     protected Servicio(String codigo, String nombreServicio, String profesional, int bloques,
                        EstadoServicio estado, Cliente cliente) {
         TipoServicio tipo = getTipo();
-        this.codigo = Validador.formato("Codigo", codigo, tipo.patronCodigo(), tipo.getLetra() + " -0001")
+        this.codigo = Validador.formato("Codigo", codigo, tipo.patronCodigo(), tipo.getLetra() + "-0001")
                 .toUpperCase();
         setNombreServicio(nombreServicio);
         setProfesional(profesional);

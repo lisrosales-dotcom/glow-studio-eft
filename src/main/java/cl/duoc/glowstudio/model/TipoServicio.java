@@ -22,6 +22,6 @@ public enum TipoServicio {
     }
 
     public String patronCodigo() {
-        return etiqueta;
+        return letra + "-\\d{4}";
     }
 }

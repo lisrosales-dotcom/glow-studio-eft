@@ -15,7 +15,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.glowstudio.controller.FormController"
-      stylesheets="@../css/styles.css" styleClass="raiz" prefWidth="540">
+      styleClass="raiz" prefWidth="540">
 
     <VBox styleClass="encabezado">
         <Label fx:id="lblTitulo" text="Nuevo servicio" styleClass="titulo"/>

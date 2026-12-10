@@ -13,7 +13,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -59,7 +58,6 @@ public class MainController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoTexto"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
 
-        tablaServicios.setRowFactory(tabla -> new FilaServicio());
     }
 
     public void setRepository(ServicioRepository repository) {
@@ -165,38 +163,11 @@ public class MainController {
 
     // MENSAJES
     private void mostrarExito(String mensaje) {
-        lblMensaje.getStyleClass().remove("mensaje-error");
-        lblMensaje.getStyleClass().add("mensaje-ok");
         lblMensaje.setText(mensaje);
     }
 
     private void mostrarError(String mensaje) {
-        lblMensaje.getStyleClass().remove("mensaje-ok");
-        lblMensaje.getStyleClass().add("mensaje-error");
         lblMensaje.setText(mensaje);
     }
 
-
-    private static class FilaServicio extends TableRow<Servicio> {
-
-        @Override
-        protected void updateItem(Servicio servicio, boolean vacia) {
-            super.updateItem(servicio, vacia);
-            getStyleClass().removeAll("fila-agendado", "fila-en-atencion", "fila-finalizado");
-
-            if (vacia || servicio == null) {
-                return;
-            }
-            switch (servicio.getEstado()) {
-                case AGENDADO:
-                    getStyleClass().add("fila-agendado");
-                    break;
-                case EN_ATENCION:
-                    getStyleClass().add("fila-en-atencion");
-                    break;
-                default:
-                    getStyleClass().add("fila-finalizado");
-            }
-        }
-    }
 }

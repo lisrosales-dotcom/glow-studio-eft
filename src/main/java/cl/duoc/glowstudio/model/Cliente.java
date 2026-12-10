@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public class Cliente {
 
-    public static final String PATRON_RUT = "\\d{7, 8}-[\\dkK]";
+    public static final String PATRON_RUT = "\\d{7,8}-[\\dkK]";
     public static final String PATRON_TELEFONO = "9\\d{8}";
 
     private final String rut;
